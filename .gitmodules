@@ -1,0 +1,6 @@
+[submodule "theme/Ananke"]
+	path = theme/Ananke
+	url = https://github.com/gohugo-ananke/ananke
+[submodule "themes/Ananke"]
+	path = themes/Ananke
+	url = https://github.com/gohugo-ananke/ananke

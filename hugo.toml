@@ -1,0 +1,20 @@
+baseURL = 'https://groundstar007.github.io'
+locale = 'zh-cn'
+title = '培风 的个人博客'
+theme = "Ananke"
+
+[params]
+    author = "培风"
+    description = "This is my private blog."
+
+[menu]
+    [[menu.main]]
+        identifier = "about"
+        name = "关于"
+        url = "/about/"
+        weight = 1
+    [[menu.main]]
+        idnetifier = "blog"
+        name = "博客"
+        url = "/blog/"
+        weight = 2

@@ -13,11 +13,11 @@ preserveTaxonomyNames = true
 
 [params]
   # 首页顶图，把图片放到 static/img/ 下
-  header_image = "img/home-bg-jeep.jpg"
+  header_image = "img/background.png"
   SEOTitle = "培风 的个人博客"
-  description = "Stay hungry, stay foolish."
+  description = "个人技术博客"
   keyword = "博客, 个人博客, 技术, Hugo"
-  slogan = "Stay hungry, stay foolish."
+  slogan = "一觉醒来，你会成为新世界的一部分"
 
   # 404 页面
   image_404 = "img/404-bg.jpg"
@@ -34,7 +34,7 @@ preserveTaxonomyNames = true
   last_posts = true
 
   # 侧边栏
-  sidebar_about_description = "Stay hungry, stay foolish."
+  sidebar_about_description = "学生，兴趣广泛，学习中"
   sidebar_avatar = "img/avatar.png"
 
   # 标签

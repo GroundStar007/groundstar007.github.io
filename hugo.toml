@@ -1,131 +1,113 @@
 baseURL = 'https://groundstar007.github.io'
-languageCode = 'zh-cn'
 title = '培风 的个人博客'
-theme = 'Stack'
+theme = 'cleanwhite'
+locale = 'zh-cn'
+hasCJKLanguage = true
+preserveTaxonomyNames = true
 
-# Stack theme expects mainSections for the homepage listing
-# Currently your content is under content/blog/, so set to "blog"
-mainSections = ['blog']
+[pagination]
+  pagerSize = 10
 
-# Enable emoji support
-enableEmoji = true
+[outputs]
+  home = ["HTML", "RSS"]
 
-# Enable Git information for lastmod dates
-enableGitInfo = false
+[params]
+  # 首页顶图，把图片放到 static/img/ 下
+  header_image = "img/home-bg-jeep.jpg"
+  SEOTitle = "培风 的个人博客"
+  description = "Stay hungry, stay foolish."
+  keyword = "博客, 个人博客, 技术, Hugo"
+  slogan = "Stay hungry, stay foolish."
 
-# Number of posts per page
-paginate = 10
+  # 404 页面
+  image_404 = "img/404-bg.jpg"
+  title_404 = "你来到了没有知识的荒原 :("
+  omit_categories = false
 
-# Summary length in words
-summaryLength = 70
+  # 关闭不需要的功能
+  page_view_counter = false
+  algolia_search = false
+  reward = false
+  friends = false
+  bookmarks = false
+  about_me = true
+  last_posts = true
 
-# --- Sidebar Configuration ---
-[sidebar]
-  compact = false
-  # Avatar image — place an image in static/img/avatar.png and uncomment:
-  avatar = ""
-  # Emoji shown next to avatar
-  emoji = "🍃"
-  # Subtitle shown below site name
-  subtitle = "Stay hungry, stay foolish."
+  # 侧边栏
+  sidebar_about_description = "Stay hungry, stay foolish."
+  sidebar_avatar = "img/avatar.png"
 
-# --- Article Settings ---
-[article]
-  # Show table of contents
-  toc = true
-  # Show reading time estimate
-  readingTime = true
-  # Add anchor links to headings
-  headingAnchor = true
-  # Enable KaTeX math rendering
-  math = false
+  # 标签
+  featured_tags = true
+  featured_condition_size = 1
 
-  [article.list]
-    # Show tags in article list view
-    showTags = true
+  # 百度统计（可选）
+  ba_track_id = ""
 
-  [article.license]
-    enabled = false
-    default = "Licensed under CC BY-NC-SA 4.0"
+  # 评论（默认关闭）
+  disqus_proxy = ""
+  disqus_site = ""
+  twikoo_env_id = ""
+  artalk_enable = false
+  artalk_server = ""
+  artalk_site = ""
 
-# --- Footer ---
-[footer]
-  since = 2026
-  customText = ""
+  upstreamAttribution = true
 
-# --- Date Format ---
-[dateFormat]
-  published = ":date_full"
-  lastUpdated = ":date_full"
+  # 社交链接
+  [params.social]
+    rss = true
+    email = ""
+    github = "https://github.com/GroundStar007"
+    wechat = ""
 
-# --- Color Scheme ---
-[colorScheme]
-  # Allow users to toggle between light and dark
-  toggle = true
-  # Default: "auto" | "light" | "dark"
-  default = "auto"
+  # 自定义菜单
+  [[params.additional_menus]]
+    title = "归档"
+    href = "/archive/"
+  [[params.additional_menus]]
+    title = "关于"
+    href = "/about/"
+  [[params.additional_menus]]
+    title = "搜索"
+    href = "/search/"
 
-# --- Navigation Menu ---
 [menu]
   [[menu.main]]
-    identifier = "about"
+    name = "首页"
+    url = "/"
+    weight = 1
+  [[menu.main]]
+    name = "归档"
+    url = "/archive/"
+    weight = 3
+  [[menu.main]]
     name = "关于"
     url = "/about/"
-    weight = 1
-
+    weight = 4
   [[menu.main]]
-    identifier = "blog"
-    name = "博客"
-    url = "/blog/"
-    weight = 2
-
-  [[menu.main]]
-    identifier = "archives"
-    name = "归档"
-    url = "/archives/"
-    weight = 3
-
-  [[menu.main]]
-    identifier = "search"
     name = "搜索"
     url = "/search/"
-    weight = 4
-
-  [[menu.main]]
-    identifier = "more"
-    name = "更多"
-    url = "/more/"
     weight = 5
 
-# Social links in sidebar (optional — uncomment and fill in)
-# [[menu.social]]
-#   name = "GitHub"
-#   url = "https://github.com/yourusername"
-#   params.icon = "github"
+[markup]
+  [markup.tableOfContents]
+    endLevel = 2
+    startLevel = 1
+  [markup.highlight]
+    style = "dracula"
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+    [markup.goldmark.extensions]
+      [markup.goldmark.extensions.passthrough]
+        enable = true
+        [markup.goldmark.extensions.passthrough.delimiters]
+          block = [['\[', '\]'], ['$$', '$$']]
+          inline = [['\(', '\)']]
 
-# --- Widgets ---
-# Homepage widgets: "categories", "tags", "archives", "search"
-[widgets]
-  homepage = ["search", "categories", "archives"]
-  page = ["toc", "categories", "tags"]
-
-# --- OpenGraph / SEO ---
-[opengraph.twitter]
-  site = ""
-  card = "summary_large_image"
-
-# --- Image Processing ---
-[imageProcessing]
-  autoOrient = false
-
-  [imageProcessing.content]
-    widths = [800, 1600, 2400]
-    enabled = true
-
-  [imageProcessing.thumbnail]
-    enabled = true
-
-# --- Comments (disabled by default) ---
-[comments]
-  enabled = false
-  provider = "disqus"
+[mediaTypes]
+  [mediaTypes.'font/woff']
+    suffixes = ['woff']
+  [mediaTypes.'font/woff2']
+    suffixes = ['woff2']

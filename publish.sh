@@ -33,11 +33,7 @@ err()   { echo -e "${RED}[ERR]${NC}   $1"; }
 # ============================================================
 REMOTE=$(git remote get-url origin 2>/dev/null || true)
 if [ -z "$REMOTE" ]; then
-    err "未设置 Git 远程仓库！请先运行："
-    echo ""
-    echo "  git remote add origin git@github.com:<你的用户名>/<你的仓库>.git"
-    echo ""
-    echo "  然后去 GitHub 仓库 Settings → Pages → Source 选择 \"GitHub Actions\""
+    err "未设置 Git 远程仓库！"
     exit 1
 fi
 info "远程仓库: $REMOTE"
@@ -71,13 +67,12 @@ fi
 # ============================================================
 if [ "$MODE" = "new_post" ]; then
     POST_DATE=$(date '+%Y-%m-%d')
-    POST_SLUG=$(echo "$POST_TITLE" | sed 's/[^a-zA-Z0-9一-鿿]/-/g' | sed 's/-\+/-/g' | sed 's/^-//' | sed 's/-$//')
-    # 如果全是中文，用日期做目录名
+    POST_SLUG=$(echo "$POST_TITLE" | sed 's/[^a-zA-Z0-9]/-/g' | sed 's/-\+/-/g' | sed 's/^-//' | sed 's/-$//')
+    # 如果全是中文，用日期做文件名
     if [ -z "$POST_SLUG" ] || [ ${#POST_SLUG} -lt 2 ]; then
         POST_SLUG="post-$(date '+%Y%m%d%H%M')"
     fi
-    POST_DIR="content/blog/$POST_SLUG"
-    POST_FILE="$POST_DIR/index.md"
+    POST_FILE="content/post/${POST_DATE}-${POST_SLUG}.md"
     IMG_DIR="static/img/$POST_SLUG"
 
     if [ -f "$POST_FILE" ]; then
@@ -85,19 +80,19 @@ if [ "$MODE" = "new_post" ]; then
         exit 1
     fi
 
-    mkdir -p "$POST_DIR"
+    mkdir -p "$(dirname "$POST_FILE")"
     mkdir -p "$IMG_DIR"
 
     cat > "$POST_FILE" << EOF
 ---
 title: "$POST_TITLE"
-date: $POST_DATE
-lastmod: $POST_DATE
-draft: false
+subtitle: ""
 description: ""
-categories: []
-tags: [${POST_TAGS}]
+date: $POST_DATE
+author: ""
 image: ""
+tags: [${POST_TAGS}]
+categories: []
 ---
 
 ## 前言
@@ -161,5 +156,5 @@ ok "推送成功！"
 echo "========================================"
 echo ""
 echo "  GitHub Actions 正在自动构建部署..."
-echo "  几分钟后访问: $(grep 'baseURL' hugo.toml | sed \"s/.*'\(.*\)'.*/\1/\" || echo '你的网站')"
+echo "  几分钟后访问: https://groundstar007.github.io"
 echo ""

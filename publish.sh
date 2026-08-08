@@ -148,7 +148,7 @@ info "正在 git commit..."
 git commit -m "$COMMIT_MSG"
 
 info "正在 git push..."
-git push origin master
+git push origin HEAD
 
 echo ""
 echo "========================================"

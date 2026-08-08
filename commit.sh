@@ -46,7 +46,7 @@ git commit -m "$MSG"
 
 # --- 第六步：推送 ---
 echo ">>> 正在 git push..."
-git push origin master
+git push origin HEAD
 
 echo ""
 echo "========================================"

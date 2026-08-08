@@ -1,53 +1,165 @@
-#!/bin/sh
-# 指定使用 sh 解释器来运行此脚本
-
-# 如果脚本有任何错误（命令执行失败），则立即退出脚本，防止错误累积
+#!/bin/bash
+# ============================================================
+# publish.sh — Hugo 博客一键发布脚本
+#
+# 用法：
+#   ./publish.sh                           # 自动提交并推送所有改动
+#   ./publish.sh "修改了配色"                # 自定义 commit message
+#   ./publish.sh -p "我的新文章"             # 创建新文章 + 推送
+#   ./publish.sh -p "标题" "标签1,标签2"     # 创建带标签的新文章
+#
+# 推送后 GitHub Actions 会自动构建部署，无需本地安装 Hugo。
+# ============================================================
 set -e
 
-# --- 第一步：获取提交信息 ---
-# 接收脚本运行时传入的第一个参数作为 commit message（提交说明）
-MSG="$1"
+cd "$(dirname "$0")"
 
-# 检查变量 MSG 是否为空（-z 表示字符串长度为0）
-if [ -z "$MSG" ]; then
-    # 如果为空，打印提示信息
-    echo "Commit message is required"
-    # 退出脚本，返回错误代码 1
+# ============================================================
+# 颜色输出
+# ============================================================
+RED='\033[0;31m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+CYAN='\033[0;36m'
+NC='\033[0m' # No Color
+
+info()  { echo -e "${CYAN}[INFO]${NC}  $1"; }
+ok()    { echo -e "${GREEN}[OK]${NC}    $1"; }
+warn()  { echo -e "${YELLOW}[WARN]${NC}  $1"; }
+err()   { echo -e "${RED}[ERR]${NC}   $1"; }
+
+# ============================================================
+# 第一步：检查 Git 远程仓库
+# ============================================================
+REMOTE=$(git remote get-url origin 2>/dev/null || true)
+if [ -z "$REMOTE" ]; then
+    err "未设置 Git 远程仓库！请先运行："
+    echo ""
+    echo "  git remote add origin git@github.com:<你的用户名>/<你的仓库>.git"
+    echo ""
+    echo "  然后去 GitHub 仓库 Settings → Pages → Source 选择 \"GitHub Actions\""
     exit 1
 fi
+info "远程仓库: $REMOTE"
 
-# --- 第二步：构建与部署网页 ---
-# 在终端打印提示信息
-echo "Building site..."
-# 运行 Hugo 命令，将 Markdown 源文件编译成静态 HTML 文件（默认输出到 public 目录）
-hugo
+# ============================================================
+# 第二步：解析参数
+# ============================================================
+MODE="push"
+COMMIT_MSG=""
+POST_TITLE=""
+POST_TAGS=""
 
-# 进入存放生成的静态文件的 public 目录
-cd public
+if [ "$1" = "-p" ] || [ "$1" = "--post" ]; then
+    MODE="new_post"
+    POST_TITLE="$2"
+    POST_TAGS="$3"
+    if [ -z "$POST_TITLE" ]; then
+        err "请指定文章标题，例如："
+        echo "  ./publish.sh -p \"我的新文章\""
+        exit 1
+    fi
+    COMMIT_MSG="new post: $POST_TITLE"
+elif [ -n "$1" ]; then
+    COMMIT_MSG="$1"
+else
+    COMMIT_MSG="update: $(date '+%Y-%m-%d %H:%M')"
+fi
 
-# 将 public 目录下的所有文件变动添加到 Git 暂存区
+# ============================================================
+# 第三步：创建新文章（仅在 new_post 模式）
+# ============================================================
+if [ "$MODE" = "new_post" ]; then
+    POST_DATE=$(date '+%Y-%m-%d')
+    POST_SLUG=$(echo "$POST_TITLE" | sed 's/[^a-zA-Z0-9一-鿿]/-/g' | sed 's/-\+/-/g' | sed 's/^-//' | sed 's/-$//')
+    # 如果全是中文，用日期做目录名
+    if [ -z "$POST_SLUG" ] || [ ${#POST_SLUG} -lt 2 ]; then
+        POST_SLUG="post-$(date '+%Y%m%d%H%M')"
+    fi
+    POST_DIR="content/blog/$POST_SLUG"
+    POST_FILE="$POST_DIR/index.md"
+    IMG_DIR="static/img/$POST_SLUG"
+
+    if [ -f "$POST_FILE" ]; then
+        err "文章已存在: $POST_FILE"
+        exit 1
+    fi
+
+    mkdir -p "$POST_DIR"
+    mkdir -p "$IMG_DIR"
+
+    cat > "$POST_FILE" << EOF
+---
+title: "$POST_TITLE"
+date: $POST_DATE
+lastmod: $POST_DATE
+draft: false
+description: ""
+categories: []
+tags: [${POST_TAGS}]
+image: ""
+---
+
+## 前言
+
+写点什么...
+
+<!--more-->
+
+## 正文
+
+开始写作吧。
+EOF
+
+    ok "文章已创建: $POST_FILE"
+    ok "图片目录:   $IMG_DIR/ （文章配图放这里）"
+    echo ""
+    read -r -p ">>> 现在可以编辑文章，编辑完成后按 Enter 继续推送..."
+fi
+
+# ============================================================
+# 第四步：显示改动
+# ============================================================
+echo ""
+echo "========================================"
+echo "  当前改动："
+echo "========================================"
+git status --short
+echo ""
+
+if git diff --quiet && git diff --cached --quiet; then
+    warn "没有需要提交的改动，跳过。"
+    exit 0
+fi
+
+# ============================================================
+# 第五步：确认并推送
+# ============================================================
+echo ">>> Commit message: ${CYAN}$COMMIT_MSG${NC}"
+echo ""
+
+read -r -p ">>> 确认提交并推送？[Y/n] " REPLY
+REPLY=${REPLY:-Y}
+if [ "$REPLY" != "Y" ] && [ "$REPLY" != "y" ]; then
+    info "已取消。"
+    exit 0
+fi
+
+echo ""
+info "正在 git add..."
 git add .
 
-# 提交这些变动，使用之前传入的 MSG 作为提交信息
-git commit -m "$MSG"
+info "正在 git commit..."
+git commit -m "$COMMIT_MSG"
 
-# 打印提示信息
-echo "Pushing to GitHub Pages..."
-# 将生成的静态网页推送到远程仓库（通常是 GitHub Pages 对应的仓库）的主分支
-git push origin main
+info "正在 git push..."
+git push origin master
 
-# --- 第三步：备份源代码 ---
-# 返回上一级目录（即 Hugo 项目的源代码根目录）
-cd ..
-
-# 将源代码的变动（如新写的文章 .md 文件）添加到 Git 暂存区
-git add .
-
-# 提交源代码的变动
-git commit -m "$MSG"
-
-# 将源代码也推送到远程仓库进行备份
-git push origin main
-
-# 打印完成提示
-echo "Done!"
+echo ""
+echo "========================================"
+ok "推送成功！"
+echo "========================================"
+echo ""
+echo "  GitHub Actions 正在自动构建部署..."
+echo "  几分钟后访问: $(grep 'baseURL' hugo.toml | sed \"s/.*'\(.*\)'.*/\1/\" || echo '你的网站')"
+echo ""

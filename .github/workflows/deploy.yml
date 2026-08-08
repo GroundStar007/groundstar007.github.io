@@ -38,6 +38,9 @@ jobs:
       - name: 构建网站
         run: hugo --minify
 
+      - name: 生成 Pagefind 搜索索引
+        run: npx pagefind --site public
+
       - name: 上传构建产物
         uses: actions/upload-pages-artifact@v3
         with:

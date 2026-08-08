@@ -13,7 +13,7 @@ preserveTaxonomyNames = true
 
 [params]
   # 首页顶图，把图片放到 static/img/ 下
-  header_image = "img/background.png"
+  header_image = "img/home-bg.png"
   SEOTitle = "培风 的个人博客"
   description = "个人技术博客"
   keyword = "博客, 个人博客, 技术, Hugo"
@@ -35,7 +35,7 @@ preserveTaxonomyNames = true
 
   # 侧边栏
   sidebar_about_description = "学生，兴趣广泛，学习中"
-  sidebar_avatar = "img/avatar.png"
+  sidebar_avatar = "img/avatar.jpg"
 
   # 标签
   featured_tags = true

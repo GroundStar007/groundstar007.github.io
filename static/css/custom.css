@@ -5,12 +5,16 @@
    修改后提交推送即可生效。
    ============================================================ */
 
-/* 示例：修改首页标题字体大小 */
-/*
+/* 首页大标题：蓝色背景块 + 青色错位阴影，保持字体和白色不变 */
 .site-heading h1 {
-    font-size: 3.5rem;
+    display: inline-block;
+    color: #fff;                         /* 保持标题白色 */
+    background-color: #3a9ad6;           /* 蓝色背景块 */
+    padding: 0.25em 0.8em;
+    margin-bottom: 0.3em;
+    box-shadow: 10px 10px 0 #2cb5b4;     /* 青色错位阴影 */
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
 }
-*/
 
 /* 示例：修改文章正文字体 */
 /*

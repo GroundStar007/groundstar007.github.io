@@ -37,6 +37,10 @@ preserveTaxonomyNames = true
   sidebar_about_description = "学生，兴趣广泛，学习中"
   sidebar_avatar = "img/avatar.jpg"
 
+  # 自定义 CSS/JS（文件放在 static/css/ 和 static/js/ 下）
+  custom_css = ["css/custom.css"]
+  custom_js = []
+
   # 标签
   featured_tags = true
   featured_condition_size = 1

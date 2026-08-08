@@ -18,12 +18,30 @@
 
 /* 首页头部背景：优先加载 WebP，不支持时回退到 JPEG，并设置加载前背景色 */
 .intro-header {
+    position: relative;
     background-color: #2c3e50;
     background-image: url('/img/home-bg.jpg') !important;
     background-image: image-set(
         url('/img/home-bg.webp') type('image/webp'),
         url('/img/home-bg.jpg') type('image/jpeg')
     ) !important;
+}
+
+/* 首页头部背景压暗：黑色半透明叠加层，突出标题可读性 */
+.intro-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.35);
+    z-index: 0;
+}
+
+/* 确保标题等内容位于叠加层之上 */
+.intro-header .site-heading,
+.intro-header .post-heading,
+.intro-header .page-heading {
+    position: relative;
+    z-index: 1;
 }
 
 /* 示例：修改文章正文字体 */

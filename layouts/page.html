@@ -9,9 +9,18 @@
             col-md-8 col-md-offset-1
             col-sm-12
             col-xs-12
-            post-container">
+            post-container"
+            {{ if eq .Type "post" }}
+            data-pagefind-body
+            data-pagefind-meta="tags:{{ with .Params.tags }}{{ delimit . "," }}{{ end }}"
+            {{ end }}>
             <!-- 用于 Pagefind 索引的隐藏标题 -->
-            <h1 data-pagefind-body style="display:none;">{{ .Title }}</h1>
+            <h1 data-pagefind-meta="title:{{ .Title }}" style="display:none;">{{ .Title }}</h1>
+            {{ if eq .Type "post" }}
+            {{ range .Params.tags }}
+            <span data-pagefind-filter="tags:{{ . }}" style="display:none;"></span>
+            {{ end }}
+            {{ end }}
 
             {{ if eq (.Param "multilingual") true }}
                 {{ partial "multilingual-sel.html" . }}

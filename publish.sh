@@ -95,14 +95,6 @@ tags: [${POST_TAGS}]
 categories: []
 ---
 
-## 前言
-
-写点什么...
-
-<!--more-->
-
-## 正文
-
 开始写作吧。
 EOF
 
